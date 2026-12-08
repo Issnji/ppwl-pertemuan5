@@ -483,3 +483,6 @@ php artisan optimize
 php artisan queue:restart
 php artisan up
 ```
+
+Schedule::command('queue:work --stop-when-empty --tries=3')->everyMinute()
+    ->withoutOverlapping();
