@@ -1,0 +1,21 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^(\.env|database/.*) - [F,L,NC]
+
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. Blokir akses langsung ke file tersembunyi (.env, .git) dan file konfigurasi
+    RewriteRule ^(\.|composer\.json|composer\.lock|artisan|package\.json|phpunit\.xml) - [F,L]
+
+    # 2. Blokir akses langsung ke folder sensitif Laravel
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor)(/.*)?$ - [F,L]
+
+    # 3. Arahkan semua request lainnya ke folder public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

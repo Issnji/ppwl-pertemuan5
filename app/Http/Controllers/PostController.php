@@ -6,31 +6,9 @@ use Illuminate\Http\Request;
 
 class PostController extends Controller
 {
-    public function boomesport()
-    {
-        return view('boom');
-    }
-
-    public function prxesport()
-    {
-        return view('prx');
-    }
-
-    public function fnaticesport()
-    {
-        return view('fnatic');
-    }
-
-    public function fpxesport()
-    {
-        return view('fpx');
-    }
-
-    public function beranda()
-    {
-        return view('layouts/welcome');
-    }
-
+    /**
+     * Display a listing of the resource.
+     */
     public function index()
     {
         //
