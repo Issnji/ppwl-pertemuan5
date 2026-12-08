@@ -1,23 +1,5 @@
-# Panduan Perintah Terminal (SSH) Deploy Laravel di Hostinger
-
-Dokumentasi ini berisi daftar perintah terminal untuk mengatur struktur folder, *symlink* subdomain (yang berada di dalam `public_html`), hingga proses *deploy* dan *redeploy* aplikasi Laravel di Hostinger.
-
----
-
-## Struktur Folder yang Disarankan
-
-Agar file sensitif seperti `.env` aman dari akses publik, letakkan proyek Laravel di luar `public_html` dan jadikan folder subdomain sebagai *symlink* ke folder `public` milik Laravel.
-
-```text
-~/domains/namadomain.com/
-├── laravel_sso/            # Seluruh proyek Laravel (app, config, .env, vendor, dll.)
-│   └── public/             # Folder yang diakses publik
-└── public_html/
-    └── sso -> ~/domains/namadomain.com/laravel_sso/public  # Symlink subdomain
-```
-
----
-
+git clone nama repo .
+git remote set-url origin link repo pribadi
 ## 1. Navigasi & Cek Direktori
 
 | Perintah | Fungsi |
